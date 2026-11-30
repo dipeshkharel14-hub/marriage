@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ROYAL RED — Wedding Celebration of Niki Patel & CA Kunjan Patel</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Great Vibes, Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Orbitron:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --blood-royal: #45030C;
+      --imperial-crimson: #720D1B;
+      --king-red: #A31D2D;
+      --royal-gold: #D4AF63;
+      --champagne: #F1E4C6;
+      --obsidian: #0B0809;
+      --dark-wine: #23040A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: #0B0809;
+      color: #F1E4C6;
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    .font-cinzel { font-family: 'Cinzel', serif; }
+    .font-cormorant { font-family: 'Cormorant Garamond', serif; }
+    .font-vibes { font-family: 'Great Vibes', cursive; }
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+
+    @keyframes royalFadeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-royal-entrance {
+      animation: royalFadeRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-royal-entrance {
+        animation: none;
+      }
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(to right, #F1E4C6, #D4AF63, #F1E4C6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .wax-seal-bg {
+      background: radial-gradient(circle at 32% 28%, #A31D2D 0%, #720D1B 48%, #45030C 85%, #23040A 100%);
+      box-shadow: inset 0 4px 12px rgba(255,190,190,0.28), inset 0 -10px 20px rgba(11,8,9,0.9), 0 18px 40px rgba(0,0,0,0.85);
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .envelope-flap.open {
+      transform: rotateX(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] w-full selection:bg-[#A31D2D] selection:text-[#F1E4C6]">
+
+  <!-- Layered Imperial Crimson & Obsidian Atmospheric Background -->
+  <div
+    aria-hidden="true"
+    class="fixed inset-0 pointer-events-none z-0"
+    style="background: radial-gradient(circle at 20% 15%, rgba(114, 13, 27, 0.34) 0%, transparent 48%), radial-gradient(circle at 82% 85%, rgba(69, 3, 12, 0.48) 0%, transparent 55%), linear-gradient(180deg, #0B0809 0%, #190307 50%, #0B0809 100%);"
+  ></div>
+
+  <!-- Continuous & Interactive Rose + Marigold Flower Rain Canvas -->
+  <canvas id="flower-canvas" aria-hidden="true" class="fixed inset-0 pointer-events-none z-[15]"></canvas>
+
+  <!-- Desktop Custom Gold Cursor -->
+  <div id="cursor-dot" aria-hidden="true" class="hidden lg:block fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#F1E4C6] pointer-events-none z-[9999] shadow-[0_0_8px_#D4AF63]"></div>
+  <div id="cursor-ring" aria-hidden="true" class="hidden lg:block fixed top-0 left-0 w-7 h-7 rounded-full border border-[#D4AF63]/60 pointer-events-none z-[9998] transition-[width,height,border-color,background-color] duration-200"></div>
+
+  <!-- Background Audio Element -->
+  <audio id="bg-audio" loop preload="auto" playsinline></audio>
+
+  <!-- Top Minimal HUD Bar -->
+  <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-8 py-3.5 flex items-center justify-between pointer-events-none">
+    <div class="pointer-events-auto flex items-center gap-3 bg-[#0B0809]/75 backdrop-blur-md border border-[#D4AF63]/30 px-3.5 py-1.5 rounded">
+      <span id="hud-monogram" class="font-cinzel text-sm sm:text-base tracking-[0.18em] text-[#D4AF63] font-semibold">K &amp; N</span>
+      <span class="h-3.5 w-px bg-[#D4AF63]/30"></span>
+      <span id="hud-slide-counter" class="font-orbitron text-[9px] sm:text-[10px] tracking-[0.24em] text-[#F1E4C6]/80 uppercase">SLIDE 1 OF 7</span>
+    </div>
+
+    <div class="pointer-events-auto flex items-center gap-2">
+      <button
+        id="btn-flower-rain"
+        type="button"
+        title="Shower Rose & Marigold Petals"
+        class="px-3 py-1.5 bg-[#0B0809]/75 backdrop-blur-md border border-[#D4AF63]/35 hover:border-[#D4AF63] font-orbitron text-[9px] tracking-[0.2em] text-[#D4AF63] uppercase inline-flex items-center gap-1.5 rounded transition-all"
+      >
+        <i data-lucide="flower-2" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">FLOWER RAIN</span>
+      </button>
+
+      <button
+        id="btn-music"
+        type="button"
+        aria-label="Toggle music"
+        class="px-3 py-1.5 bg-[#0B0809]/75 backdrop-blur-md border border-[#D4AF63]/30 hover:border-[#D4AF63] font-orbitron text-[9px] tracking-[0.2em] text-[#F1E4C6]/75 uppercase inline-flex items-center gap-1.5 rounded transition-all"
+      >
+        <i id="icon-music" data-lucide="volume-x" class="w-3.5 h-3.5 text-[#D4AF63]/75"></i>
+        <span id="label-music" class="hidden sm:inline">MUSIC</span>
+      </button>
+
+      <button
+        id="btn-share-top"
+        type="button"
+        title="Share Invitation Card"
+        class="px-3 py-1.5 bg-[#0B0809]/75 hover:bg-[#45030C]/90 backdrop-blur-md border border-[#D4AF63]/30 hover:border-[#D4AF63] font-orbitron text-[9px] tracking-[0.2em] text-[#F1E4C6]/85 uppercase inline-flex items-center gap-1.5 rounded transition-colors"
+      >
+        <i data-lucide="share-2" class="w-3.5 h-3.5 text-[#D4AF63]"></i>
+        <span class="hidden sm:inline">SHARE</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Slide Container -->
+  <main id="slide-stage" class="relative z-10 min-h-[100dvh]"></main>
+
+  <!-- Bottom Progress Indicator -->
+  <footer aria-label="Slideshow Progress" class="fixed bottom-0 left-0 right-0 z-40 px-4 py-3.5 bg-gradient-to-t from-[#0B0809] via-[#0B0809]/90 to-transparent pointer-events-none">
+    <div id="progress-dots" class="max-w-xl mx-auto flex items-center justify-center gap-3 sm:gap-4"></div>
+  </footer>
+
+  <script>
+    const COUPLE_PHOTOS = {
+      mainCouplePortrait: "",
+      brideSoloPortrait: "",
+      groomSoloPortrait: "",
+      venuePhoto: ""
+    };
+
+    const WEDDING_CONFIG = {
+      monogram: "K & N",
+      editionLabel: "|| श्री गणेशाय नमः || • ROYAL WEDDING INVITATION",
+      bride: {
+        fullName: "NIKI PATEL",
+        fatherName: "Shri Ram Kishor Patel",
+        motherName: "",
+        familyTitle: "THE PATEL FAMILY"
+      },
+      groom: {
+        fullName: "CA KUNJAN PATEL",
+        fatherName: "Shri Ram Narayan Prasad Eauta",
+        motherName: "Smt. Koshila Devi",
+        familyTitle: "THE PATEL FAMILY"
+      },
+      familyBlessingHeading: "TOGETHER WITH OUR FAMILIES",
+      countdownDaysFromNow: 9,
+      gregorianDateDisplay: "22ND & 23RD • WEDDING CELEBRATION",
+      nepaliDateDisplay: "HALDI & MEHENDI: 22ND  •  MARRIAGE CEREMONY: 23RD",
+      ceremonyTime: "WE CORDIALLY INVITE YOU TO SHARE IN THE JOY OF OUR WEDDING CELEBRATION",
+      schedule: [
+        {
+          time: "DATE: 22ND",
+          title: "HALDI & MEHENDI",
+          subtitle: "Auspicious Turmeric & Henna Rituals",
+          description: "Joyous ceremonial Haldi & Mehendi celebrations filled with marigold petals, music, and family blessings.",
+          attire: "Festive Yellow, Marigold & Traditional Attire"
+        },
+        {
+          time: "DATE: 23RD",
+          title: "MARRIAGE CEREMONY",
+          subtitle: "The Sacred Vedic Vivah",
+          description: "Sacred fire rituals, exchange of floral garlands, and eternal vows surrounded by loved ones.",
+          attire: "Royal Crimson, Gold & Traditional Silks"
+        },
+        {
+          time: "23RD EVENING",
+          title: "WEDDING RECEPTION & FEAST",
+          subtitle: "With Best Wishes, Patel Family",
+          description: "Grand celebratory dinner and warm hospitality at Garuda Municipality, Ward No. 7, Pipariya Dostiya.",
+          attire: "Traditional / Festive Couture"
+        }
+      ],
+      venueName: "GARUDA MUNICIPALITY",
+      venueAddress: "Ward No. 7, Pipariya Dostiya",
+      ceremonyHall: "Garuda Municipality, Ward No. 7, Pipariya Dostiya",
+      mapDirectionsUrl: "https://maps.google.com/?q=Garuda+Municipality+Ward+7+Pipariya+Dostiya",
+      mapBadge: "GARUDA MUNICIPALITY • WARD NO. 7, PIPARIYA DOSTIYA",
+      closingBlessingMessage: "Your presence will make our celebration more joyous and memorable. Kindly grace the occasion with your blessings.",
+      closingSignOff: "WITH BEST WISHES, PATEL FAMILY",
+      audioUrl: "",
+      shareMessage: "|| श्री गणेशाय नमः || Together with our families, we cordially invite you to the Wedding Celebration of Niki Patel & CA Kunjan Patel (Haldi & Mehendi: 22nd, Marriage Ceremony: 23rd) at Garuda Municipality, Ward No. 7, Pipariya Dostiya. Open your invitation here: {url}",
+      photos: COUPLE_PHOTOS
+    };
+
+    let currentSlide = 0;
+    const TOTAL_SLIDES = 7;
+    let isMusicPlaying = false;
+    let flowerShowerActive = false;
+    let showerTimer = null;
+    let envelopeOpened = false;
+    let unionShowerCount = 0;
+    let finaleShowerCount = 0;
+    let diyasLit = [false, false, false];
+    const countdownTarget = Date.now() + WEDDING_CONFIG.countdownDaysFromNow * 24 * 60 * 60 * 1000;
+    let countdownInterval = null;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    class RoyalSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.osc1 = null;
+        this.osc2 = null;
+        this.gain = null;
+        this.playing = false;
+      }
+      ensureCtx() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      startAmbient() {
+        try {
+          this.ensureCtx();
+          if (!this.ctx || this.playing) return;
+          const now = this.ctx.currentTime;
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 2.2);
+          gain.connect(this.ctx.destination);
+
+          const osc1 = this.ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(146.83, now);
+
+          const osc2 = this.ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(220.0, now);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(420, now);
+
+          osc1.connect(filter);
+          osc2.connect(filter);
+          filter.connect(gain);
+
+          osc1.start();
+          osc2.start();
+          this.osc1 = osc1;
+          this.osc2 = osc2;
+          this.gain = gain;
+          this.playing = true;
+        } catch (e) {}
+      }
+      stopAmbient() {
+        try {
+          if (this.ctx && this.gain && this.playing) {
+            const now = this.ctx.currentTime;
+            this.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.7);
+            setTimeout(() => {
+              if (this.osc1) this.osc1.stop();
+              if (this.osc2) this.osc2.stop();
+              this.playing = false;
+            }, 750);
+          }
+        } catch (e) {
+          this.playing = false;
+        }
+      }
+      playWaxCrack() {
+        if (!isMusicPlaying) return;
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } catch (e) {}
+      }
+      playChime(freq = 587.33) {
+        if (!isMusicPlaying) return;
+        try {
+          this.ensureCtx();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.04, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.25);
+        } catch (e) {}
+      }
+    }
+
+    const soundEngine = new RoyalSoundEngine();
+
+    function initFlowerRain() {
+      const canvas = document.getElementById("flower-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function createPetal(startAtTop = false) {
+        const rand = Math.random();
+        const type = rand < 0.45 ? "rose" : rand < 0.8 ? "marigold" : "gold";
+        return {
+          x: Math.random() * width,
+          y: startAtTop ? -20 - Math.random() * 120 : Math.random() * height,
+          size: type === "gold" ? Math.random() * 3 + 2 : Math.random() * 7 + 6,
+          speedY: Math.random() * 1.3 + 0.65,
+          speedX: (Math.random() - 0.5) * 0.6,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.035,
+          swayPhase: Math.random() * Math.PI * 2,
+          type
+        };
+      }
+
+      const baseCount = reducedMotion ? 14 : Math.min(36, Math.floor(width / 32));
+      const petals = Array.from({ length: baseCount }, () => createPetal(false));
+
+      function drawPetal(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rotation);
+        if (p.type === "rose") {
+          const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size);
+          grad.addColorStop(0, "#D92B42");
+          grad.addColorStop(0.7, "#8E0E20");
+          grad.addColorStop(1, "#45030C");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.95, -p.size * 0.4, p.size * 0.85, p.size * 0.8, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.85, p.size * 0.8, -p.size * 0.95, -p.size * 0.4, 0, -p.size);
+          ctx.fill();
+        } else if (p.type === "marigold") {
+          const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size * 0.9);
+          grad.addColorStop(0, "#FFD166");
+          grad.addColorStop(0.65, "#F48C06");
+          grad.addColorStop(1, "#DC2F02");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 0.55, p.size * 0.9, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "rgba(241, 228, 198, 0.85)";
+          ctx.shadowColor = "#D4AF63";
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        if (flowerShowerActive && !reducedMotion && petals.length < 130) {
+          petals.push(createPetal(true));
+          petals.push(createPetal(true));
+        } else if (!flowerShowerActive && petals.length > baseCount) {
+          petals.splice(baseCount);
+        }
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          if (!reducedMotion) {
+            p.swayPhase += 0.025;
+            p.y += flowerShowerActive ? p.speedY * 1.9 : p.speedY;
+            p.x += p.speedX + Math.sin(p.swayPhase) * 0.65;
+            p.rotation += p.rotSpeed;
+            if (p.y > height + 25) petals[i] = createPetal(true);
+            if (p.x < -25) p.x = width + 25;
+            if (p.x > width + 25) p.x = -25;
+          }
+          drawPetal(p);
+        }
+        if (!reducedMotion) {
+          requestAnimationFrame(render);
+        }
+      }
+      render();
+    }
+
+    function triggerFlowerShower() {
+      flowerShowerActive = true;
+      soundEngine.playChime(659.25);
+      const btn = document.getElementById("btn-flower-rain");
+      if (btn) btn.classList.add("bg-[#720D1B]", "border-[#F1E4C6]", "text-[#F1E4C6]", "shadow-[0_0_18px_rgba(212,175,99,0.5)]");
+      if (showerTimer) clearTimeout(showerTimer);
+      showerTimer = setTimeout(() => {
+        flowerShowerActive = false;
+        if (btn) btn.classList.remove("bg-[#720D1B]", "border-[#F1E4C6]", "text-[#F1E4C6]", "shadow-[0_0_18px_rgba(212,175,99,0.5)]");
+      }, 4500);
+    }
+
+    function initCustomCursor() {
+      const dot = document.getElementById("cursor-dot");
+      const ring = document.getElementById("cursor-ring");
+      if (!dot || !ring || window.matchMedia("(pointer: coarse)").matches) return;
+      let mx = -100, my = -100, rx = -100, ry = -100;
+      let hovering = false;
+      window.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.transform = `translate3d(${mx - 3}px, ${my - 3}px, 0)`;
+        hovering = Boolean(e.target && e.target.closest("button, a, [role='button']"));
+      }, { passive: true });
+
+      function animate() {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        const size = hovering ? 44 : 28;
+        ring.style.width = size + "px";
+        ring.style.height = size + "px";
+        ring.style.transform = `translate3d(${rx - size / 2}px, ${ry - size / 2}px, 0)`;
+        if (hovering) {
+          ring.classList.add("border-[#F1E4C6]", "bg-[#D4AF63]/10");
+        } else {
+          ring.classList.remove("border-[#F1E4C6]", "bg-[#D4AF63]/10");
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    function getOrnamentalCornersHTML(size = "md") {
+      const dim = size === "sm" ? "w-4 h-4" : size === "lg" ? "w-9 h-9" : "w-6 h-6";
+      const path = `<path d="M1 35V9C1 4.58172 4.58172 1 9 1H35M1 15H9C12.3137 15 15 12.3137 15 9V1" fill="none" stroke="currentColor" stroke-width="1.2" /><circle cx="6" cy="6" r="1.5" fill="currentColor" />`;
+      return `
+        <svg aria-hidden="true" viewBox="0 0 36 36" class="absolute top-2 left-2 ${dim} text-[#D4AF63]/75 pointer-events-none">${path}</svg>
+        <svg aria-hidden="true" viewBox="0 0 36 36" class="absolute top-2 right-2 ${dim} text-[#D4AF63]/75 pointer-events-none rotate-90">${path}</svg>
+        <svg aria-hidden="true" viewBox="0 0 36 36" class="absolute bottom-2 right-2 ${dim} text-[#D4AF63]/75 pointer-events-none rotate-180">${path}</svg>
+        <svg aria-hidden="true" viewBox="0 0 36 36" class="absolute bottom-2 left-2 ${dim} text-[#D4AF63]/75 pointer-events-none -rotate-90">${path}</svg>
+      `;
+    }
+
+    function getRoyalCrestHTML(sizeClass = "w-20 h-20") {
+      return `
+        <svg viewBox="0 0 140 140" class="${sizeClass}" aria-label="Royal Crest">
+          <defs>
+            <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F1E4C6" />
+              <stop offset="35%" stop-color="#D4AF63" />
+              <stop offset="70%" stop-color="#9C7832" />
+              <stop offset="100%" stop-color="#F1E4C6" />
+            </linearGradient>
+          </defs>
+          <polygon points="70,6 115,25 134,70 115,115 70,134 25,115 6,70 25,25" fill="none" stroke="url(#royalGoldGrad)" stroke-width="1.4" />
+          <circle cx="70" cy="70" r="54" fill="none" stroke="url(#royalGoldGrad)" stroke-width="0.9" stroke-dasharray="3 3" />
+          <circle cx="70" cy="70" r="47" fill="rgba(35, 4, 10, 0.72)" stroke="url(#royalGoldGrad)" stroke-width="1.2" />
+          <path d="M55 34 L61 24 L70 30 L79 24 L85 34 Z" fill="none" stroke="url(#royalGoldGrad)" stroke-width="1.3" stroke-linejoin="round" />
+          <text x="70" y="76" text-anchor="middle" fill="url(#royalGoldGrad)" style="font-family: 'Cinzel', serif; font-size: 21px; font-weight: 600; letter-spacing: 0.1em;">${WEDDING_CONFIG.monogram}</text>
+          <path d="M60 103 Q70 96 80 103 Q70 109 60 103 Z" fill="none" stroke="url(#royalGoldGrad)" stroke-width="1.1" />
+        </svg>
+      `;
+    }
+
+    function getPortraitFrameHTML(imageUrl, label, sublabel, aspectClass = "aspect-[3/4]") {
+      const hasImage = imageUrl && imageUrl.trim().length > 0;
+      const innerContent = hasImage
+        ? `<img src="${imageUrl}" alt="${label}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover object-center transition-transform duration-1000 ease-out group-hover:scale-105" /><div style="display:none;" class="w-full h-full flex-col items-center justify-center p-5 text-center bg-[radial-gradient(circle_at_center,rgba(114,13,27,0.38)_0%,rgba(11,8,9,0.96)_100%)]"><div class="w-12 h-12 rounded-full border border-[#D4AF63]/45 flex items-center justify-center mb-3 text-[#D4AF63]/80"><i data-lucide="image" class="w-5 h-5"></i></div><p class="font-orbitron text-[10px] tracking-[0.24em] text-[#D4AF63] uppercase mb-1.5">${label}</p><p class="font-cormorant italic text-sm text-[#F1E4C6]/70 max-w-[200px]">${sublabel}</p></div><div class="absolute inset-0 bg-gradient-to-t from-[#0B0809]/75 via-transparent to-[#45030C]/20 pointer-events-none"></div>`
+        : `<div class="w-full h-full flex flex-col items-center justify-center p-5 text-center bg-[radial-gradient(circle_at_center,rgba(114,13,27,0.38)_0%,rgba(11,8,9,0.96)_100%)]"><div class="w-12 h-12 rounded-full border border-[#D4AF63]/45 flex items-center justify-center mb-3 text-[#D4AF63]/80"><i data-lucide="image" class="w-5 h-5"></i></div><p class="font-orbitron text-[10px] tracking-[0.24em] text-[#D4AF63] uppercase mb-1.5">${label}</p><p class="font-cormorant italic text-sm text-[#F1E4C6]/70 max-w-[200px]">${sublabel}</p></div>`;
+
+      return `
+        <div class="relative group p-2.5 sm:p-3 bg-gradient-to-b from-[#23040A]/90 to-[#0B0809]/95 border border-[#D4AF63]/45 rounded shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+          ${getOrnamentalCornersHTML("sm")}
+          <div class="relative w-full ${aspectClass} overflow-hidden bg-[#170307] border border-[#D4AF63]/25 rounded">
+            ${innerContent}
+          </div>
+          <div class="pt-2.5 pb-0.5 text-center">
+            <p class="font-orbitron text-[9px] sm:text-[10px] tracking-[0.25em] text-[#D4AF63]/90 uppercase">${label}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlide01Seal() {
+      return `
+        <section aria-label="Slide 01: The Royal Seal" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 py-16 text-center select-none overflow-hidden animate-royal-entrance">
+          <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(163,29,45,0.28)_0%,rgba(69,3,12,0.45)_42%,rgba(11,8,9,0.98)_82%)] pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col items-center space-y-3 sm:space-y-4">
+            <div class="drop-shadow-[0_0_25px_rgba(212,175,99,0.35)]">${getRoyalCrestHTML("w-16 h-16 sm:w-20 sm:h-20")}</div>
+            <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.34em] text-[#D4AF63]/85 uppercase">${WEDDING_CONFIG.editionLabel}</p>
+            <div class="w-24 h-px bg-gradient-to-r from-transparent via-[#D4AF63]/70 to-transparent"></div>
+            <h1 class="font-cinzel text-lg sm:text-2xl md:text-3xl tracking-[0.22em] text-[#F1E4C6] font-normal max-w-xl px-2">
+              SOME MOMENTS ARE WRITTEN IN DESTINY.
+            </h1>
+            <p class="font-cormorant italic text-base sm:text-xl text-[#D4AF63] tracking-wide">
+              Wedding Celebration of ${WEDDING_CONFIG.bride.fullName} &amp; ${WEDDING_CONFIG.groom.fullName}
+            </p>
+          </div>
+          <div class="relative z-10 mt-9 sm:mt-11 flex flex-col items-center justify-center">
+            <div id="seal-shockwave" aria-hidden="true" class="hidden absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border-2 border-[#D4AF63] animate-ping opacity-75 pointer-events-none"></div>
+            <button
+              id="btn-wax-seal"
+              type="button"
+              aria-label="Touch the royal wax seal to open invitation"
+              class="group relative w-36 h-36 sm:w-44 sm:h-44 rounded-full flex items-center justify-center transition-all duration-700 hover:scale-105 active:scale-95 focus:outline-none"
+            >
+              <span aria-hidden="true" class="absolute -inset-4 rounded-full bg-[#A31D2D]/30 blur-xl group-hover:bg-[#D4AF63]/25 transition-colors duration-500"></span>
+              <span aria-hidden="true" class="absolute inset-0 rounded-full wax-seal-bg"></span>
+              <span aria-hidden="true" class="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-[#D4AF63]/75 flex flex-col items-center justify-center shadow-[inset_0_3px_10px_rgba(0,0,0,0.85),0_1px_2px_rgba(241,228,198,0.3)] bg-gradient-to-br from-[#5A0712] via-[#720D1B] to-[#340309]">
+                <span class="font-cinzel text-xl sm:text-2xl font-semibold tracking-[0.14em] gold-gradient-text drop-shadow-[0_2px_3px_rgba(0,0,0,0.8)]">
+                  ${WEDDING_CONFIG.monogram}
+                </span>
+                <span class="mt-1 font-orbitron text-[8px] tracking-[0.28em] text-[#D4AF63]/80 uppercase">TOUCH SEAL</span>
+              </span>
+              <svg id="seal-cracks" viewBox="0 0 160 160" aria-hidden="true" class="hidden absolute inset-0 w-full h-full text-[#F1E4C6] drop-shadow-[0_0_8px_#D4AF63]">
+                <path d="M80 8 L74 44 L89 68 L68 95 L83 125 L76 154 M30 58 L68 72 L106 60 L138 78" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <p id="seal-instruction" class="mt-7 font-orbitron text-[11px] sm:text-xs tracking-[0.32em] text-[#D4AF63] uppercase animate-pulse">
+              TAP THE SEAL TO BEGIN
+            </p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide02Letter() {
+      return `
+        <section aria-label="Slide 02: The Royal Letter" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 py-20 overflow-hidden animate-royal-entrance">
+          <div class="relative z-10 w-full max-w-xl mx-auto text-center">
+            <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.32em] text-[#D4AF63] uppercase mb-2">
+              SLIDE II • ${WEDDING_CONFIG.editionLabel}
+            </p>
+            <h2 class="font-cinzel text-xl sm:text-3xl tracking-[0.16em] text-[#F1E4C6] mb-6">
+              ${envelopeOpened ? "WEDDING CELEBRATION INVITATION" : "TAP THE ENVELOPE TO UNFOLD"}
+            </h2>
+            <div id="envelope-wrapper" style="perspective: 1200px;" class="relative mx-auto w-full max-w-md transition-all duration-700 ${!envelopeOpened ? "cursor-pointer hover:scale-[1.02]" : ""}">
+              <div class="relative bg-gradient-to-b from-[#640A16] via-[#45030C] to-[#23040A] border-2 border-[#D4AF63]/75 p-1.5 rounded shadow-[0_30px_75px_rgba(0,0,0,0.9)]">
+                <div aria-hidden="true" class="envelope-flap ${envelopeOpened ? "open" : ""} absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#720D1B] to-[#45030C] border-b border-[#D4AF63]/70 z-20 pointer-events-none"></div>
+                <div class="relative bg-[#F1E4C6] text-[#23040A] px-6 sm:px-8 py-9 sm:py-11 border border-[#9C7832] rounded transition-all duration-700 ${envelopeOpened ? "translate-y-0 opacity-100" : "translate-y-2 opacity-95"}">
+                  <p class="font-cinzel text-xs sm:text-sm font-semibold tracking-[0.18em] text-[#720D1B] mb-2">
+                    || श्री गणेशाय नमः ||
+                  </p>
+                  <p class="font-cormorant italic text-base sm:text-lg text-[#45030C] mb-3">
+                    Together with our families, we cordially invite you to share in the joy of our
+                  </p>
+                  <h3 class="font-vibes text-4xl sm:text-5xl text-[#720D1B] mb-3">
+                    Wedding Celebration
+                  </h3>
+                  <div class="w-24 h-px bg-[#9C7832]/60 mx-auto my-3"></div>
+                  <p class="font-cinzel text-lg sm:text-xl font-semibold tracking-[0.12em] text-[#23040A]">
+                    ${WEDDING_CONFIG.bride.fullName} <span class="font-vibes text-2xl text-[#720D1B]">&amp;</span> ${WEDDING_CONFIG.groom.fullName}
+                  </p>
+                  <p class="mt-3 font-cormorant italic text-base text-[#45030C]/90">
+                    ${WEDDING_CONFIG.closingBlessingMessage}
+                  </p>
+                  <p class="mt-4 font-orbitron text-[9px] tracking-[0.22em] text-[#720D1B] uppercase">
+                    ${WEDDING_CONFIG.closingSignOff}
+                  </p>
+                  ${!envelopeOpened ? `
+                    <div class="mt-5">
+                      <span class="inline-block px-5 py-2 bg-[#720D1B] text-[#F1E4C6] font-orbitron text-[10px] tracking-[0.24em] uppercase border border-[#D4AF63] rounded">
+                        OPEN LETTER
+                      </span>
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            </div>
+            ${envelopeOpened ? `
+              <div class="mt-7">
+                <button id="btn-next-slide" type="button" class="px-8 py-3.5 bg-gradient-to-r from-[#720D1B] via-[#A31D2D] to-[#720D1B] hover:brightness-110 border border-[#D4AF63] font-orbitron text-[10px] sm:text-xs tracking-[0.26em] text-[#F1E4C6] uppercase rounded shadow-[0_10px_30px_rgba(163,29,45,0.45)] transition-all inline-flex items-center gap-2.5">
+                  NEXT SLIDE <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF63]"></i>
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide03Union() {
+      return `
+        <section aria-label="Slide 03: The Union" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-8 py-20 overflow-hidden animate-royal-entrance">
+          <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(163,29,45,0.28)_0%,rgba(69,3,12,0.45)_45%,rgba(11,8,9,0.96)_90%)] pointer-events-none"></div>
+          <div class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+              <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.35em] text-[#D4AF63] uppercase mb-4">
+                SLIDE III • TO CELEBRATE THE UNION OF
+              </p>
+              <h1 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-semibold tracking-[0.12em] leading-[1.12] gold-gradient-text drop-shadow-[0_6px_28px_rgba(212,175,99,0.22)]">
+                ${WEDDING_CONFIG.bride.fullName}
+              </h1>
+              <div class="my-4 sm:my-5 flex items-center gap-4 w-full max-w-xs justify-center lg:justify-start">
+                <span class="h-px flex-1 bg-gradient-to-r from-transparent via-[#D4AF63] to-[#D4AF63]/40"></span>
+                <span class="font-vibes text-3xl sm:text-4xl text-[#D4AF63]">and</span>
+                <span class="h-px flex-1 bg-gradient-to-l from-transparent via-[#D4AF63] to-[#D4AF63]/40"></span>
+              </div>
+              <h2 class="font-cinzel text-3xl sm:text-5xl md:text-6xl font-semibold tracking-[0.12em] leading-[1.12] gold-gradient-text drop-shadow-[0_6px_28px_rgba(212,175,99,0.22)]">
+                ${WEDDING_CONFIG.groom.fullName}
+              </h2>
+              <p class="mt-5 font-cormorant italic text-lg sm:text-2xl text-[#F1E4C6]/85 max-w-xl">
+                Together with our families, we cordially invite you to share in the joy of our Wedding Celebration.
+              </p>
+              <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+                <button id="btn-union-petals" type="button" class="px-5 py-3.5 bg-[#23040A]/90 hover:bg-[#45030C] border border-[#D4AF63]/70 font-orbitron text-[10px] sm:text-xs tracking-[0.22em] text-[#D4AF63] uppercase rounded transition-all inline-flex items-center gap-2 shadow-[0_0_20px_rgba(212,175,99,0.2)] active:scale-95">
+                  <i data-lucide="flower-2" class="w-4 h-4 text-[#D4AF63]"></i>
+                  ${unionShowerCount > 0 ? `SHOWER PETALS AGAIN (${unionShowerCount})` : "SHOWER FLOWER PETALS"}
+                </button>
+                <button id="btn-next-slide" type="button" class="px-7 py-3.5 bg-gradient-to-r from-[#720D1B] via-[#A31D2D] to-[#720D1B] hover:brightness-110 border border-[#D4AF63] font-orbitron text-[10px] sm:text-xs tracking-[0.26em] text-[#F1E4C6] uppercase rounded shadow-[0_10px_30px_rgba(163,29,45,0.45)] transition-all inline-flex items-center gap-2.5">
+                  NEXT SLIDE <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF63]"></i>
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-5 w-full max-w-md mx-auto">
+              ${getPortraitFrameHTML(
+                WEDDING_CONFIG.photos.mainCouplePortrait,
+                "NIKI PATEL & CA KUNJAN PATEL",
+                "Wedding Celebration • Pipariya Dostiya",
+                "aspect-[4/5]"
+              )}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide04Families() {
+      const allLit = diyasLit.every(Boolean);
+      const virtues = ["LOVE", "HARMONY", "PROSPERITY"];
+
+      return `
+        <section aria-label="Slide 04: The Families" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-8 py-20 overflow-y-auto animate-royal-entrance">
+          <div class="relative z-10 w-full max-w-6xl mx-auto">
+            <div class="text-center mb-7 sm:mb-10">
+              <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.34em] text-[#D4AF63] uppercase mb-2">
+                SLIDE IV • LINEAGE &amp; REVERENCE
+              </p>
+              <h2 class="font-cinzel text-2xl sm:text-4xl md:text-5xl tracking-[0.16em] text-[#F1E4C6]">
+                ${WEDDING_CONFIG.familyBlessingHeading}
+              </h2>
+              <div class="w-32 h-px bg-gradient-to-r from-transparent via-[#D4AF63] to-transparent mx-auto mt-3"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+              <div class="relative bg-gradient-to-b from-[#23040A]/90 to-[#120406]/95 border border-[#D4AF63]/45 p-5 sm:p-7 rounded flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+                ${getOrnamentalCornersHTML("md")}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div class="sm:col-span-5">
+                    ${getPortraitFrameHTML(WEDDING_CONFIG.photos.brideSoloPortrait, "THE BRIDE", "Niki Patel", "aspect-[3/4]")}
+                  </div>
+                  <div class="sm:col-span-7 text-center sm:text-left">
+                    <p class="font-orbitron text-[9px] sm:text-[10px] tracking-[0.28em] text-[#D4AF63] uppercase mb-1">${WEDDING_CONFIG.bride.familyTitle}</p>
+                    <h3 class="font-cinzel text-xl sm:text-2xl text-[#F1E4C6] tracking-wider mb-3">${WEDDING_CONFIG.bride.fullName}</h3>
+                    <div class="w-12 h-px bg-[#D4AF63]/50 mx-auto sm:mx-0 mb-3"></div>
+                    <p class="font-cormorant italic text-sm text-[#D4AF63]/90 uppercase tracking-widest mb-1">Daughter of</p>
+                    <p class="font-cormorant text-lg sm:text-xl text-[#F1E4C6] font-semibold">
+                      ${WEDDING_CONFIG.bride.fatherName}${WEDDING_CONFIG.bride.motherName ? " & " + WEDDING_CONFIG.bride.motherName : ""}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="relative bg-gradient-to-b from-[#23040A]/90 to-[#120406]/95 border border-[#D4AF63]/45 p-5 sm:p-7 rounded flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.75)]">
+                ${getOrnamentalCornersHTML("md")}
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+                  <div class="sm:col-span-5">
+                    ${getPortraitFrameHTML(WEDDING_CONFIG.photos.groomSoloPortrait, "THE GROOM", "CA Kunjan Patel", "aspect-[3/4]")}
+                  </div>
+                  <div class="sm:col-span-7 text-center sm:text-left">
+                    <p class="font-orbitron text-[9px] sm:text-[10px] tracking-[0.28em] text-[#D4AF63] uppercase mb-1">${WEDDING_CONFIG.groom.familyTitle}</p>
+                    <h3 class="font-cinzel text-xl sm:text-2xl text-[#F1E4C6] tracking-wider mb-3">${WEDDING_CONFIG.groom.fullName}</h3>
+                    <div class="w-12 h-px bg-[#D4AF63]/50 mx-auto sm:mx-0 mb-3"></div>
+                    <p class="font-cormorant italic text-sm text-[#D4AF63]/90 uppercase tracking-widest mb-1">Son of</p>
+                    <p class="font-cormorant text-lg sm:text-xl text-[#F1E4C6] font-semibold">
+                      ${WEDDING_CONFIG.groom.fatherName}${WEDDING_CONFIG.groom.motherName ? " and " + WEDDING_CONFIG.groom.motherName : ""}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-7 p-4 sm:p-5 bg-[#160307]/90 border border-[#D4AF63]/35 rounded text-center max-w-2xl mx-auto">
+              <p class="font-orbitron text-[9px] sm:text-[10px] tracking-[0.26em] text-[#D4AF63] uppercase mb-3">
+                ${allLit ? "ALL THREE SACRED DIYAS ILLUMINATED WITH YOUR BLESSING" : "TAP EACH SACRED DIYA LAMP TO BLESS BOTH FAMILIES"}
+              </p>
+              <div class="flex items-center justify-center gap-6 sm:gap-10">
+                ${virtues.map((virtue, idx) => {
+                  const lit = diyasLit[idx];
+                  return `
+                    <button type="button" data-diya-idx="${idx}" class="diya-btn group flex flex-col items-center gap-1.5 focus:outline-none">
+                      <div class="w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-500 ${
+                        lit
+                          ? "bg-[#720D1B] border-[#F1E4C6] shadow-[0_0_28px_rgba(255,190,60,0.85)] scale-110"
+                          : "bg-[#0B0809] border-[#D4AF63]/40 hover:border-[#D4AF63]"
+                      }">
+                        <i data-lucide="flame" class="w-5 h-5 transition-all duration-500 ${lit ? "text-amber-300 fill-amber-400 animate-pulse" : "text-[#D4AF63]/45"}"></i>
+                      </div>
+                      <span class="font-orbitron text-[8px] tracking-[0.2em] text-[#F1E4C6]/80">${virtue}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+            <div class="mt-7 text-center">
+              <button id="btn-next-slide" type="button" class="px-8 py-3.5 bg-[#45030C] hover:bg-[#720D1B] border border-[#D4AF63] font-orbitron text-[10px] sm:text-xs tracking-[0.26em] text-[#F1E4C6] uppercase rounded transition-all inline-flex items-center gap-2.5 shadow-lg">
+                NEXT SLIDE <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF63]"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide05Date() {
+      return `
+        <section aria-label="Slide 05: The Sacred Date" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-8 py-20 overflow-y-auto animate-royal-entrance">
+          <div class="relative z-10 w-full max-w-5xl mx-auto text-center">
+            <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.34em] text-[#D4AF63] uppercase mb-2">
+              SLIDE V • 9 DAYS TO THE ROYAL CELEBRATION
+            </p>
+            <h2 class="font-cinzel text-2xl sm:text-4xl md:text-5xl tracking-[0.16em] text-[#F1E4C6]">
+              ${WEDDING_CONFIG.gregorianDateDisplay}
+            </h2>
+            <p class="mt-2 font-orbitron text-xs sm:text-sm tracking-[0.26em] text-[#D4AF63]">
+              ${WEDDING_CONFIG.nepaliDateDisplay}
+            </p>
+            <p class="mt-2 font-cormorant italic text-lg sm:text-xl text-[#F1E4C6]/80">
+              ${WEDDING_CONFIG.ceremonyTime}
+            </p>
+            <div class="mt-8 mb-10">
+              <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-2xl mx-auto">
+                <div class="relative py-4 sm:py-6 px-2 bg-gradient-to-b from-[#23040A] to-[#0B0809] border border-[#D4AF63]/50 rounded shadow-[0_15px_35px_rgba(0,0,0,0.8)]">
+                  <span id="cd-days" class="block font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold text-[#F1E4C6] tracking-wider">09</span>
+                  <span class="block mt-1.5 font-orbitron text-[8px] sm:text-[10px] tracking-[0.25em] text-[#D4AF63]">DAYS</span>
+                </div>
+                <div class="relative py-4 sm:py-6 px-2 bg-gradient-to-b from-[#23040A] to-[#0B0809] border border-[#D4AF63]/50 rounded shadow-[0_15px_35px_rgba(0,0,0,0.8)]">
+                  <span id="cd-hours" class="block font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold text-[#F1E4C6] tracking-wider">00</span>
+                  <span class="block mt-1.5 font-orbitron text-[8px] sm:text-[10px] tracking-[0.25em] text-[#D4AF63]">HOURS</span>
+                </div>
+                <div class="relative py-4 sm:py-6 px-2 bg-gradient-to-b from-[#23040A] to-[#0B0809] border border-[#D4AF63]/50 rounded shadow-[0_15px_35px_rgba(0,0,0,0.8)]">
+                  <span id="cd-minutes" class="block font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold text-[#F1E4C6] tracking-wider">00</span>
+                  <span class="block mt-1.5 font-orbitron text-[8px] sm:text-[10px] tracking-[0.25em] text-[#D4AF63]">MINUTES</span>
+                </div>
+                <div class="relative py-4 sm:py-6 px-2 bg-gradient-to-b from-[#23040A] to-[#0B0809] border border-[#D4AF63]/50 rounded shadow-[0_15px_35px_rgba(0,0,0,0.8)]">
+                  <span id="cd-seconds" class="block font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold text-[#F1E4C6] tracking-wider">00</span>
+                  <span class="block mt-1.5 font-orbitron text-[8px] sm:text-[10px] tracking-[0.25em] text-[#D4AF63]">SECONDS</span>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-left">
+              ${WEDDING_CONFIG.schedule.map((item, idx) => `
+                <div class="relative p-5 sm:p-6 bg-[#1A0307]/85 border border-[#D4AF63]/35 hover:border-[#D4AF63]/80 rounded transition-colors">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="font-orbitron text-[10px] tracking-[0.24em] text-[#D4AF63]">0${idx + 1} • ${item.time}</span>
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-[#D4AF63]/70"></i>
+                  </div>
+                  <h3 class="font-cinzel text-lg text-[#F1E4C6] tracking-wider mb-1">${item.title}</h3>
+                  <p class="font-cormorant italic text-sm text-[#D4AF63] mb-2.5">${item.subtitle}</p>
+                  <p class="font-cormorant text-base text-[#F1E4C6]/85 leading-relaxed">${item.description}</p>
+                  <p class="mt-3 pt-2.5 border-t border-[#D4AF63]/20 font-orbitron text-[8px] tracking-[0.2em] text-[#F1E4C6]/65 uppercase">
+                    ATTIRE: ${item.attire}
+                  </p>
+                </div>
+              `).join("")}
+            </div>
+            <div class="mt-8 sm:mt-10">
+              <button id="btn-next-slide" type="button" class="px-8 py-3.5 bg-[#45030C] hover:bg-[#720D1B] border border-[#D4AF63] font-orbitron text-[10px] sm:text-xs tracking-[0.26em] text-[#F1E4C6] uppercase rounded transition-all inline-flex items-center gap-2.5 shadow-lg">
+                DISCOVER THE DESTINATION <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF63]"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide06Destination() {
+      return `
+        <section aria-label="Slide 06: The Destination" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-8 py-20 overflow-y-auto animate-royal-entrance">
+          <div class="relative z-10 w-full max-w-5xl mx-auto">
+            <div class="text-center mb-8">
+              <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.34em] text-[#D4AF63] uppercase mb-2">
+                SLIDE VI • THE ROYAL SANCTUARY
+              </p>
+              <h2 class="font-cinzel text-2xl sm:text-4xl md:text-5xl tracking-[0.16em] text-[#F1E4C6]">
+                ${WEDDING_CONFIG.venueName}
+              </h2>
+              <p class="mt-2 font-cormorant text-lg sm:text-xl text-[#F1E4C6]/85">
+                ${WEDDING_CONFIG.venueAddress}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+              <div class="lg:col-span-6 relative p-6 sm:p-8 bg-gradient-to-b from-[#23040A]/90 to-[#0B0809]/95 border border-[#D4AF63]/45 rounded flex flex-col justify-between">
+                ${getOrnamentalCornersHTML("md")}
+                <div class="space-y-5">
+                  <div>
+                    <p class="font-orbitron text-[9px] tracking-[0.28em] text-[#D4AF63] uppercase mb-1">WEDDING VENUE</p>
+                    <h3 class="font-cinzel text-xl text-[#F1E4C6] tracking-wide">${WEDDING_CONFIG.ceremonyHall}</h3>
+                    <p class="font-cormorant text-base text-[#F1E4C6]/80 mt-1">
+                      Haldi &amp; Mehendi (22nd) and Marriage Ceremony (23rd) hosted with warmth and tradition.
+                    </p>
+                  </div>
+                  <div class="w-full h-px bg-[#D4AF63]/25"></div>
+                  <div>
+                    <p class="font-orbitron text-[9px] tracking-[0.28em] text-[#D4AF63] uppercase mb-1">HOSTED BY</p>
+                    <h3 class="font-cinzel text-xl text-[#F1E4C6] tracking-wide">${WEDDING_CONFIG.closingSignOff}</h3>
+                    <p class="font-cormorant text-base text-[#F1E4C6]/80 mt-1">
+                      Kindly grace the occasion with your presence and blessings.
+                    </p>
+                  </div>
+                </div>
+                <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                  <a href="${WEDDING_CONFIG.mapDirectionsUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 px-5 py-3 bg-gradient-to-r from-[#720D1B] via-[#A31D2D] to-[#720D1B] border border-[#D4AF63] font-orbitron text-[10px] tracking-[0.22em] text-[#F1E4C6] uppercase rounded flex items-center justify-center gap-2 hover:brightness-110 transition-all">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-[#D4AF63]"></i> OPEN GOOGLE MAPS <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="lg:col-span-6 relative min-h-[290px] bg-[#130306] border border-[#D4AF63]/45 rounded overflow-hidden flex flex-col justify-between p-6">
+                <svg viewBox="0 0 400 280" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none">
+                  <defs>
+                    <pattern id="royalGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#D4AF63" stroke-width="0.4" stroke-opacity="0.28" />
+                    </pattern>
+                  </defs>
+                  <rect width="400" height="280" fill="url(#royalGrid)" />
+                  <path d="M-10 210 Q 120 185, 200 140 T 410 75" fill="none" stroke="#D4AF63" stroke-width="2" stroke-opacity="0.45" />
+                  <path d="M90 -10 Q 145 110, 200 140 T 305 290" fill="none" stroke="#A31D2D" stroke-width="3" stroke-opacity="0.55" />
+                  <circle cx="200" cy="140" r="85" fill="none" stroke="#D4AF63" stroke-width="0.8" stroke-dasharray="4 4" />
+                  <circle cx="200" cy="140" r="46" fill="rgba(163,29,45,0.22)" stroke="#D4AF63" stroke-width="1" />
+                </svg>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 bg-[#0B0809]/85 border border-[#D4AF63]/40 font-orbitron text-[9px] tracking-[0.22em] text-[#D4AF63] rounded">
+                    ${WEDDING_CONFIG.mapBadge}
+                  </span>
+                </div>
+                <div class="relative z-10 my-auto flex flex-col items-center text-center">
+                  <div class="w-12 h-12 rounded-full bg-[#720D1B] border-2 border-[#F1E4C6] flex items-center justify-center shadow-[0_0_30px_rgba(212,175,99,0.75)]">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-[#F1E4C6]"></i>
+                  </div>
+                  <div class="mt-3 px-4 py-2 bg-[#0B0809]/90 border border-[#D4AF63]/50 rounded">
+                    <p class="font-cinzel text-sm sm:text-base text-[#F1E4C6] tracking-wider">${WEDDING_CONFIG.venueName}</p>
+                    <p class="font-orbitron text-[8px] tracking-[0.22em] text-[#D4AF63] uppercase mt-0.5">${WEDDING_CONFIG.venueAddress}</p>
+                  </div>
+                </div>
+                <div class="relative z-10 text-center">
+                  <button id="btn-next-slide" type="button" class="w-full py-3 bg-[#0B0809]/90 hover:bg-[#45030C] border border-[#D4AF63]/60 font-orbitron text-[10px] tracking-[0.26em] text-[#F1E4C6] uppercase rounded transition-colors inline-flex items-center justify-center gap-2">
+                    NEXT SLIDE <i data-lucide="chevron-right" class="w-4 h-4 text-[#D4AF63]"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderSlide07Finale() {
+      return `
+        <section aria-label="Slide 07: The Royal Blessing Finale" class="relative w-full min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-8 py-20 overflow-hidden animate-royal-entrance">
+          <div aria-hidden="true" class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(212,175,99,0.16)_0%,rgba(163,29,45,0.28)_42%,rgba(11,8,9,0.97)_85%)] pointer-events-none"></div>
+          <div class="relative z-10 w-full max-w-3xl mx-auto text-center">
+            <div class="relative bg-gradient-to-b from-[#28040B]/95 via-[#180307]/95 to-[#0B0809]/98 border border-[#D4AF63]/60 rounded px-6 sm:px-12 py-10 sm:py-14 shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
+              ${getOrnamentalCornersHTML("lg")}
+              <p class="font-cinzel text-sm sm:text-base tracking-[0.24em] text-[#D4AF63] mb-3">
+                || श्री गणेशाय नमः ||
+              </p>
+              <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.34em] text-[#D4AF63]/85 uppercase mb-5">
+                SLIDE VII • WITH HEARTFELT INVITATION
+              </p>
+              <blockquote class="font-cormorant italic text-2xl sm:text-3xl md:text-4xl text-[#F1E4C6] leading-relaxed max-w-2xl mx-auto">
+                “${WEDDING_CONFIG.closingBlessingMessage}”
+              </blockquote>
+              <div class="w-36 h-px bg-gradient-to-r from-transparent via-[#D4AF63] to-transparent mx-auto my-7"></div>
+              <div class="mx-auto mb-5 flex justify-center drop-shadow-[0_0_32px_rgba(212,175,99,0.65)]">
+                ${getRoyalCrestHTML("w-24 h-24 sm:w-28 sm:h-28")}
+              </div>
+              <h2 class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[0.14em] gold-gradient-text">
+                ${WEDDING_CONFIG.bride.fullName}
+              </h2>
+              <p class="font-vibes text-3xl sm:text-4xl text-[#D4AF63] my-1">&amp;</p>
+              <h2 class="font-cinzel text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[0.14em] gold-gradient-text">
+                ${WEDDING_CONFIG.groom.fullName}
+              </h2>
+              <p class="mt-5 font-orbitron text-[10px] sm:text-xs tracking-[0.28em] text-[#D4AF63] uppercase">
+                ${WEDDING_CONFIG.gregorianDateDisplay}
+              </p>
+              <p class="mt-1.5 font-cormorant text-lg sm:text-xl text-[#F1E4C6]/85">
+                ${WEDDING_CONFIG.venueName}, ${WEDDING_CONFIG.venueAddress}
+              </p>
+              <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <button id="btn-finale-petals" type="button" class="px-6 py-3.5 bg-gradient-to-r from-[#720D1B] via-[#A31D2D] to-[#720D1B] hover:brightness-110 border border-[#D4AF63] font-orbitron text-[10px] sm:text-xs tracking-[0.22em] text-[#F1E4C6] uppercase rounded shadow-[0_12px_35px_rgba(163,29,45,0.55)] transition-all inline-flex items-center gap-2 active:scale-95">
+                  <i data-lucide="flower-2" class="w-4 h-4 text-[#D4AF63]"></i>
+                  ${finaleShowerCount > 0 ? `SHOWER BLESSING PETALS (${finaleShowerCount})` : "SHOWER BLESSING PETALS"}
+                </button>
+                <button id="btn-finale-share" type="button" class="px-6 py-3.5 bg-[#0B0809]/90 hover:bg-[#45030C] border border-[#D4AF63]/70 font-orbitron text-[10px] sm:text-xs tracking-[0.22em] text-[#D4AF63] uppercase rounded transition-all inline-flex items-center gap-2">
+                  <i data-lucide="share-2" class="w-4 h-4"></i> SHARE INVITATION
+                </button>
+              </div>
+              <div class="mt-8 pt-6 border-t border-[#D4AF63]/25 flex flex-col items-center gap-3">
+                <p class="font-orbitron text-[10px] sm:text-xs tracking-[0.32em] text-[#D4AF63] uppercase">
+                  ${WEDDING_CONFIG.closingSignOff}
+                </p>
+                <button id="btn-replay" type="button" class="inline-flex items-center gap-2 px-4 py-1.5 font-orbitron text-[9px] tracking-[0.24em] text-[#F1E4C6]/65 hover:text-[#D4AF63] uppercase transition-colors">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> REPLAY SLIDESHOW
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function startCountdownTimer() {
+      if (countdownInterval) clearInterval(countdownInterval);
+      function update() {
+        const diff = countdownTarget - Date.now();
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-minutes");
+        const sEl = document.getElementById("cd-seconds");
+        if (!dEl || !hEl || !mEl || !sEl) return;
+        if (diff <= 0) {
+          dEl.textContent = "00";
+          hEl.textContent = "00";
+          mEl.textContent = "00";
+          sEl.textContent = "00";
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+        dEl.textContent = String(days).padStart(2, "0");
+        hEl.textContent = String(hours).padStart(2, "0");
+        mEl.textContent = String(minutes).padStart(2, "0");
+        sEl.textContent = String(seconds).padStart(2, "0");
+      }
+      update();
+      countdownInterval = setInterval(update, 1000);
+    }
+
+    async function shareInvitation() {
+      const url = window.location.href.split("?")[0].split("#")[0];
+      const text = WEDDING_CONFIG.shareMessage.replace(/\{url\}/gi, url);
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `${WEDDING_CONFIG.bride.fullName} & ${WEDDING_CONFIG.groom.fullName} — Wedding Celebration Invitation`,
+            text,
+            url
+          });
+          return;
+        } catch (e) {}
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function setMusicState(enable) {
+      const btnMusic = document.getElementById("btn-music");
+      const iconMusic = document.getElementById("icon-music");
+      const labelMusic = document.getElementById("label-music");
+      const bgAudio = document.getElementById("bg-audio");
+      isMusicPlaying = enable;
+      if (isMusicPlaying) {
+        if (btnMusic) btnMusic.classList.add("bg-[#720D1B]/85", "border-[#D4AF63]", "text-[#F1E4C6]");
+        if (iconMusic) iconMusic.setAttribute("data-lucide", "volume-2");
+        if (labelMusic) labelMusic.textContent = "MUSIC ON";
+        if (WEDDING_CONFIG.audioUrl && bgAudio) {
+          bgAudio.play().catch(() => soundEngine.startAmbient());
+        } else {
+          soundEngine.startAmbient();
+        }
+      } else {
+        if (btnMusic) btnMusic.classList.remove("bg-[#720D1B]/85", "border-[#D4AF63]", "text-[#F1E4C6]");
+        if (iconMusic) iconMusic.setAttribute("data-lucide", "volume-x");
+        if (labelMusic) labelMusic.textContent = "MUSIC";
+        soundEngine.stopAmbient();
+        if (bgAudio) bgAudio.pause();
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateHUD() {
+      const counter = document.getElementById("hud-slide-counter");
+      if (counter) {
+        counter.textContent = `SLIDE ${currentSlide + 1} OF ${TOTAL_SLIDES}`;
+      }
+      const dotsContainer = document.getElementById("progress-dots");
+      if (dotsContainer) {
+        let html = "";
+        for (let i = 0; i < TOTAL_SLIDES; i++) {
+          const isActive = i === currentSlide;
+          const isCompleted = i < currentSlide;
+          const cls = isActive
+            ? "w-3 h-3 bg-[#D4AF63] shadow-[0_0_12px_#D4AF63] scale-110"
+            : isCompleted
+            ? "w-2 h-2 bg-[#A31D2D] border border-[#D4AF63]/80"
+            : "w-2 h-2 bg-transparent border border-[#D4AF63]/35";
+          html += `<div class="flex flex-col items-center"><span class="block rotate-45 transition-all duration-500 ${cls}"></span></div>`;
+        }
+        dotsContainer.innerHTML = html;
+      }
+    }
+
+    function advanceSlide() {
+      if (currentSlide >= TOTAL_SLIDES - 1) return;
+      currentSlide += 1;
+      soundEngine.playChime(440 + currentSlide * 45);
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      renderCurrentSlide();
+      if (currentSlide === 2 || currentSlide === 6) {
+        triggerFlowerShower();
+      }
+    }
+
+    function renderCurrentSlide() {
+      const stage = document.getElementById("slide-stage");
+      if (!stage) return;
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      switch (currentSlide) {
+        case 0: stage.innerHTML = renderSlide01Seal(); break;
+        case 1: stage.innerHTML = renderSlide02Letter(); break;
+        case 2: stage.innerHTML = renderSlide03Union(); break;
+        case 3: stage.innerHTML = renderSlide04Families(); break;
+        case 4: stage.innerHTML = renderSlide05Date(); startCountdownTimer(); break;
+        case 5: stage.innerHTML = renderSlide06Destination(); break;
+        case 6: stage.innerHTML = renderSlide07Finale(); break;
+      }
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      bindSlideEvents();
+      updateHUD();
+    }
+
+    function bindSlideEvents() {
+      if (currentSlide === 0) {
+        const sealBtn = document.getElementById("btn-wax-seal");
+        const shockwave = document.getElementById("seal-shockwave");
+        const cracks = document.getElementById("seal-cracks");
+        const instr = document.getElementById("seal-instruction");
+        let cracking = false;
+        if (sealBtn) {
+          sealBtn.addEventListener("click", () => {
+            if (cracking) return;
+            cracking = true;
+            if (!isMusicPlaying) {
+              setMusicState(true);
+            }
+            soundEngine.playWaxCrack();
+            if (shockwave) shockwave.classList.remove("hidden");
+            if (cracks) cracks.classList.remove("hidden");
+            if (instr) instr.textContent = "OPENING INVITATION...";
+            sealBtn.classList.add("scale-110", "opacity-0", "rotate-12");
+            setTimeout(advanceSlide, 900);
+          });
+        }
+      }
+
+      if (currentSlide === 1) {
+        const envWrapper = document.getElementById("envelope-wrapper");
+        if (envWrapper && !envelopeOpened) {
+          envWrapper.addEventListener("click", () => {
+            envelopeOpened = true;
+            soundEngine.playChime(523.25);
+            renderCurrentSlide();
+          });
+        }
+      }
+
+      if (currentSlide === 2) {
+        const unionPetalsBtn = document.getElementById("btn-union-petals");
+        if (unionPetalsBtn) {
+          unionPetalsBtn.addEventListener("click", () => {
+            unionShowerCount += 1;
+            triggerFlowerShower();
+            unionPetalsBtn.innerHTML = `<i data-lucide="flower-2" class="w-4 h-4 text-[#D4AF63]"></i> SHOWER PETALS AGAIN (${unionShowerCount})`;
+            if (window.lucide) window.lucide.createIcons();
+          });
+        }
+      }
+
+      if (currentSlide === 3) {
+        document.querySelectorAll(".diya-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-diya-idx"));
+            if (!diyasLit[idx]) {
+              diyasLit[idx] = true;
+              soundEngine.playChime(587.33 + idx * 110);
+              renderCurrentSlide();
+            }
+          });
+        });
+      }
+
+      if (currentSlide === 6) {
+        const finalePetalsBtn = document.getElementById("btn-finale-petals");
+        if (finalePetalsBtn) {
+          finalePetalsBtn.addEventListener("click", () => {
+            finaleShowerCount += 1;
+            triggerFlowerShower();
+            finalePetalsBtn.innerHTML = `<i data-lucide="flower-2" class="w-4 h-4 text-[#D4AF63]"></i> SHOWER BLESSING PETALS (${finaleShowerCount})`;
+            if (window.lucide) window.lucide.createIcons();
+          });
+        }
+        const finaleShareBtn = document.getElementById("btn-finale-share");
+        if (finaleShareBtn) {
+          finaleShareBtn.addEventListener("click", shareInvitation);
+        }
+        const replayBtn = document.getElementById("btn-replay");
+        if (replayBtn) {
+          replayBtn.addEventListener("click", () => {
+            currentSlide = 0;
+            envelopeOpened = false;
+            diyasLit = [false, false, false];
+            renderCurrentSlide();
+          });
+        }
+      }
+
+      const nextBtn = document.getElementById("btn-next-slide");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", advanceSlide);
+      }
+    }
+
+    function bootRoyalInvitation() {
+      try {
+        initFlowerRain();
+        initCustomCursor();
+        renderCurrentSlide();
+
+        const btnFlower = document.getElementById("btn-flower-rain");
+        if (btnFlower) {
+          btnFlower.addEventListener("click", triggerFlowerShower);
+        }
+
+        const btnShareTop = document.getElementById("btn-share-top");
+        if (btnShareTop) {
+          btnShareTop.addEventListener("click", shareInvitation);
+        }
+
+        const btnMusic = document.getElementById("btn-music");
+        const bgAudio = document.getElementById("bg-audio");
+        if (WEDDING_CONFIG.audioUrl && bgAudio) {
+          bgAudio.src = WEDDING_CONFIG.audioUrl;
+        }
+        if (btnMusic) {
+          btnMusic.addEventListener("click", () => {
+            setMusicState(!isMusicPlaying);
+          });
+        }
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight" && currentSlide > 0 && currentSlide < TOTAL_SLIDES - 1) {
+            advanceSlide();
+          }
+        });
+      } catch (err) {
+        console.error("Royal Invitation Boot Error:", err);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootRoyalInvitation);
+    } else {
+      bootRoyalInvitation();
+    }
+
+    window.addEventListener("load", () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>
